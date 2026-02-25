@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-8 text-gray-800">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">User Directory</h1>
+            <div class="space-x-2">
+                <button onclick="location.href='register.html'" class="bg-black text-white px-5 py-2 rounded-lg hover:bg-gray-800">+ Add New</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th class="px-6 py-4 text-sm font-semibold text-gray-600">Full Name</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-gray-600">Email</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-gray-600">City</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-gray-600">Date Added</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody" class="divide-y divide-gray-100">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Check Auth
+        if (!document.cookie.includes('user_session=')) window.location.href = 'login.html';
+
+        const users = JSON.parse(localStorage.getItem('userList') || '[]');
+        const container = document.getElementById('userTableBody');
+
+        if (users.length === 0) {
+            container.innerHTML = `<tr><td colspan="4" class="px-6 py-10 text-center text-gray-400">No users registered yet.</td></tr>`;
+        } else {
+            container.innerHTML = users.map(user => `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-medium text-gray-900">${user.fullName}</td>
+                    <td class="px-6 py-4 text-gray-600">${user.email}</td>
+                    <td class="px-6 py-4 text-gray-600">${user.city}</td>
+                    <td class="px-6 py-4 text-sm text-gray-400">${user.date}</td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
